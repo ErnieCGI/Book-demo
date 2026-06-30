@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "start": "node ./bin/www"
+    "start": "node --env-file=../.env ./bin/www",
+    "start:mockai": "node --env-file=../.env -e \"process.env.SKIP_DB='true'; require('./bin/www')\"",
+    "seed:temp": "node ./temp-seed.js"
   },
   "dependencies": {
     "body-parser": "^1.20.2",
@@ -12,7 +14,7 @@
     "debug": "~2.6.9",
     "express": "^4.18.3",
     "hbs": "^4.2.0",
-    "http-errors": "~1.6.3",
+    "http-errors": "^2.0.0",
     "mongoose": "^8.5.0",
     "morgan": "~1.9.1"
   }

@@ -10,6 +10,7 @@ var connectDB = require('./config/database');
 var usersRouter = require('./routes/users');
 var subjectRouter = require('./routes/subjects');
 var bookRouter = require('./routes/books');
+var aiRouter = require('./routes/ai');
 
 var app = express();
 
@@ -31,8 +32,13 @@ app.use((req, res, next) => {
 app.use('/users', usersRouter);
 app.use('/subject', subjectRouter);
 app.use('/books', bookRouter);
-// Connect Database using the method defined in database.js
-connectDB();
+app.use('/ai', aiRouter);
+// Allow a lightweight demo mode where the mock AI route can run without Mongo.
+if (process.env.SKIP_DB !== 'true') {
+  connectDB();
+} else {
+  console.log('Skipping MongoDB connection for mock AI demo mode.');
+}
 app.get("/", (req, res) => res.send("You are in server"));
 
 // catch 404 and forward to error handler

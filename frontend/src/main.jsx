@@ -15,6 +15,7 @@ import NotFound from './pages/NotFoundPage.jsx'
 import ErrorPage from "./pages/ErrorPage.jsx";
 import Search from "./pages/Search/index.jsx";
 import UserPage from "./pages/User/index.jsx";
+import BuildingWithAI from "./pages/BuildingWithAI/index.jsx";
 
 // Bootstrap CSS
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -34,6 +35,7 @@ const router = createBrowserRouter(
             <Route path="home" element={<Home />} />
             <Route path="search" element={<Search />} />
             <Route path="quiz" element={<Quiz />} />
+            <Route path="building-with-ai" element={<BuildingWithAI />} />
             <Route path="*" element={<NotFound />} />
         </Route>
     )

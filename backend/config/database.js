@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 /* Replace <username> <password> with your database details */
-const db =  "mongodb+srv://<Username>:<password>@pscluster.hlac4v1.mongodb.net/?retryWrites=true&w=majority&appName=PSCluster";
+const db =  "insert your MongoDB connection string here";
 mongoose.set("strictQuery", true, "useNewUrlParser", true);
 
 const connectDB = async () => {

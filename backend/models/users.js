@@ -2,6 +2,10 @@ const mongoose = require("mongoose");
 const Book = require("./books"); 
 
 const UsersSchema = new mongoose.Schema({
+  username: {
+    type: String,
+    trim: true,
+  },
   name: {
     type: String,
     required: true,

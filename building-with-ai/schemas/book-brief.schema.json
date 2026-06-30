@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BookBrief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "audience",
+    "tone",
+    "themes",
+    "summary",
+    "needsReview"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "string"
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "needsReview": {
+      "type": "boolean"
+    }
+  }
+}
